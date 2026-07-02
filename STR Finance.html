@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STR Finance — Smart Technology on Easy EMI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --secondary: #06B6D4;
+            --accent: #22C55E;
+            --bg: #080808;
+            --card: #111827;
+            --text: #ffffff;
+            --text-secondary: #a1a1aa;
+            --glass-bg: rgba(17, 24, 39, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-shadow: rgba(0, 0, 0, 0.4);
+            --gradient-1: linear-gradient(135deg, #4F46E5, #06B6D4);
+            --gradient-2: linear-gradient(135deg, #06B6D4, #22C55E);
+            --gradient-3: linear-gradient(135deg, #4F46E5, #22C55E);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: #4F46E5 #080808;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080808;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4F46E5;
+            border-radius: 10px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            cursor: none;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ============ CUSTOM CURSOR ============ */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--secondary);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+            transition: transform 0.15s ease, border-color 0.3s;
+            mix-blend-mode: difference;
+            transform: translate(-50%, -50%);
+        }
+        .cursor-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+        }
+        .cursor.hover {
+            transform: translate(-50%, -50%) scale(1.8);
+            border-color: var(--accent);
+            background: rgba(34, 197, 94, 0.15);
+        }
+
+        /* ============ LOADING SCREEN ============ */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #080808;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .loader-logo {
+            font-size: 3rem;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 4px;
+            animation: pulse-logo 1.5s ease-in-out infinite;
+        }
+        @keyframes pulse-logo {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(1.08);
+            }
+        }
+        .loader-bar {
+            width: 200px;
+            height: 3px;
+            background: #1f2937;
+            border-radius: 10px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+        .loader-bar-fill {
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 10px;
+            animation: load-bar 1.8s ease-in-out infinite;
+            width: 0%;
+        }
+        @keyframes load-bar {
+            0% {
+                width: 0%;
+            }
+            50% {
+                width: 70%;
+            }
+            100% {
+                width: 100%;
+                opacity: 0;
+            }
+        }
+
+        /* ============ NAVIGATION ============ */
+        .navbar {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            z-index: 1000;
+            padding: 14px 32px;
+            border-radius: 50px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all var(--transition);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+        }
+        .navbar.scrolled {
+            top: 6px;
+            padding: 10px 28px;
+            background: rgba(8, 8, 8, 0.9);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+        .nav-logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+            align-items: center;
+        }
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            transition: color var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            border-radius: 10px;
+            transition: width var(--transition);
+        }
+        .nav-links a:hover {
+            color: #fff;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-btn {
+            padding: 10px 22px;
+            border-radius: 50px;
+            background: var(--gradient-1);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.4);
+        }
+        .nav-btn:hover {
+            box-shadow: 0 6px 30px rgba(79, 70, 229, 0.7);
+            transform: translateY(-2px);
+        }
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+        .nav-hamburger span {
+            width: 26px;
+            height: 2.5px;
+            background: #fff;
+            border-radius: 10px;
+            transition: all var(--transition);
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 20px 60px;
+        }
+        .hero-bg-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: float-up linear infinite;
+            opacity: 0.5;
+        }
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.6;
+            }
+            80% {
+                opacity: 0.2;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.2);
+                opacity: 0;
+            }
+        }
+        .hero-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.35;
+            pointer-events: none;
+            animation: blob-drift 12s ease-in-out infinite;
+            z-index: 0;
+        }
+        .hero-blob.blob-1 {
+            width: 500px;
+            height: 500px;
+            background: #4F46E5;
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+        .hero-blob.blob-2 {
+            width: 400px;
+            height: 400px;
+            background: #06B6D4;
+            bottom: -80px;
+            left: -80px;
+            animation-delay: -5s;
+        }
+        .hero-blob.blob-3 {
+            width: 300px;
+            height: 300px;
+            background: #22C55E;
+            top: 40%;
+            left: 50%;
+            animation-delay: -8s;
+        }
+        @keyframes blob-drift {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(60px, -40px) scale(1.15);
+            }
+            50% {
+                transform: translate(-30px, 50px) scale(0.9);
+            }
+            75% {
+                transform: translate(-50px, -30px) scale(1.1);
+            }
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+        }
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            background: rgba(79, 70, 229, 0.2);
+            border: 1px solid rgba(79, 70, 229, 0.4);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #a5b4fc;
+            margin-bottom: 24px;
+            animation: fade-in-up 0.8s ease;
+            letter-spacing: 0.5px;
+        }
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 20%, #a5b4fc 60%, #67e8f9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fade-in-up 0.8s ease 0.15s both;
+            letter-spacing: -1px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #a1a1aa;
+            margin-bottom: 36px;
+            animation: fade-in-up 0.8s ease 0.3s both;
+            font-family: 'Inter', sans-serif;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fade-in-up 0.8s ease 0.45s both;
+        }
+        .btn {
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary {
+            background: var(--gradient-1);
+            color: #fff;
+            box-shadow: 0 6px 30px rgba(79, 70, 229, 0.5);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 10px 40px rgba(79, 70, 229, 0.8);
+            transform: translateY(-3px);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        .btn-outline:hover {
+            border-color: #fff;
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-3px);
+        }
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        .btn:active::after {
+            width: 400px;
+            height: 400px;
+        }
+        .hero-float-illustration {
+            position: absolute;
+            z-index: 0;
+            pointer-events: none;
+            font-size: 8rem;
+            opacity: 0.12;
+            animation: float-gadget 8s ease-in-out infinite;
+            filter: blur(1px);
+        }
+        .hero-float-illustration.g1 {
+            top: 15%;
+            right: 5%;
+            animation-delay: 0s;
+        }
+        .hero-float-illustration.g2 {
+            bottom: 20%;
+            left: 5%;
+            animation-delay: -4s;
+            font-size: 6rem;
+        }
+        @keyframes float-gadget {
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            33% {
+                transform: translateY(-30px) rotate(5deg);
+            }
+            66% {
+                transform: translateY(20px) rotate(-3deg);
+            }
+        }
+
+        /* ============ SECTION STYLES ============ */
+        .section {
+            padding: 100px 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+        .section-title span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #a1a1aa;
+            font-size: 1.05rem;
+            margin-bottom: 60px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* ============ PRODUCT CARDS ============ */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 24px;
+        }
+        .product-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 28px 22px;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            perspective: 800px;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 60px rgba(79, 70, 229, 0.25);
+        }
+        .product-card .card-glow {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(79, 70, 229, 0.12) 0%, transparent 60%);
+            pointer-events: none;
+            transition: opacity 0.4s;
+            opacity: 0;
+        }
+        .product-card:hover .card-glow {
+            opacity: 1;
+        }
+        .product-card .card-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+        .product-card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+        .product-card p {
+            font-size: 0.85rem;
+            color: #a1a1aa;
+            margin-top: 6px;
+            position: relative;
+            z-index: 1;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* ============ FINANCE FEATURES ============ */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .feature-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 30px 24px;
+            transition: all var(--transition);
+            text-align: center;
+        }
+        .feature-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 16px 48px rgba(6, 182, 212, 0.2);
+            transform: translateY(-6px);
+        }
+        .feature-icon {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+            display: inline-block;
+            animation: icon-bounce 2s ease-in-out infinite;
+        }
+        @keyframes icon-bounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        .feature-card h3 {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+        .feature-card p {
+            font-size: 0.85rem;
+            color: #a1a1aa;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* ============ EMI CALCULATOR ============ */
+        .calculator-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 40px 32px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+        .calc-input-group {
+            margin-bottom: 18px;
+        }
+        .calc-input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: #ccc;
+            font-family: 'Inter', sans-serif;
+        }
+        .calc-input-group input,
+        .calc-input-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            font-size: 1rem;
+            font-family: 'Inter', sans-serif;
+            transition: all var(--transition);
+            outline: none;
+        }
+        .calc-input-group input:focus,
+        .calc-input-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+        .calc-input-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23fff' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            cursor: pointer;
+        }
+        .calc-results {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 24px;
+            text-align: center;
+        }
+        .calc-result-item {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: var(--radius-sm);
+            padding: 16px 10px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .calc-result-item .value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .calc-result-item .label {
+            font-size: 0.75rem;
+            color: #a1a1aa;
+            margin-top: 2px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* ============ HOW IT WORKS ============ */
+        .timeline {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            position: relative;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 5%;
+            width: 90%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #4F46E5, #06B6D4, #22C55E, transparent);
+            z-index: 0;
+            border-radius: 10px;
+        }
+        .timeline-step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            min-width: 140px;
+            max-width: 180px;
+        }
+        .timeline-dot {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 14px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 8px 30px rgba(79, 70, 229, 0.5);
+        }
+        .timeline-step h4 {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .timeline-step p {
+            font-size: 0.8rem;
+            color: #a1a1aa;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* ============ STATS ============ */
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            text-align: center;
+        }
+        .stat-item .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-item .stat-label {
+            color: #a1a1aa;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        /* ============ REVIEWS SLIDER ============ */
+        .reviews-slider {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 20px 0;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .reviews-slider::-webkit-scrollbar {
+            display: none;
+        }
+        .review-card {
+            min-width: 320px;
+            max-width: 380px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 28px 24px;
+            scroll-snap-align: start;
+            flex-shrink: 0;
+            transition: all var(--transition);
+        }
+        .review-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 12px 40px rgba(79, 70, 229, 0.2);
+        }
+        .review-card .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .review-card .reviewer-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .review-stars {
+            color: #fbbf24;
+            font-size: 1rem;
+        }
+        .review-card p {
+            font-size: 0.9rem;
+            color: #ccc;
+            font-family: 'Inter', sans-serif;
+            font-style: italic;
+        }
+
+        /* ============ FAQ ACCORDION ============ */
+        .faq-list {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+        .faq-item:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        .faq-question {
+            padding: 18px 22px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1rem;
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 22px;
+            font-size: 0.9rem;
+            color: #a1a1aa;
+            font-family: 'Inter', sans-serif;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 0 22px 18px;
+        }
+        .faq-arrow {
+            transition: transform 0.3s ease;
+            font-size: 0.8rem;
+        }
+        .faq-item.active .faq-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* ============ CONTACT FORM ============ */
+        .contact-form {
+            max-width: 550px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 36px 28px;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #fff;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 16px;
+            outline: none;
+            transition: all var(--transition);
+            resize: vertical;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+        .contact-form .btn-submit {
+            width: 100%;
+            padding: 14px;
+            border-radius: 50px;
+            background: var(--gradient-1);
+            color: #fff;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+        .contact-form .btn-submit:hover {
+            box-shadow: 0 8px 30px rgba(79, 70, 229, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* ============ FOOTER ============ */
+        .footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 50px 20px 30px;
+            background: rgba(8, 8, 8, 0.8);
+            text-align: center;
+        }
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            list-style: none;
+            margin: 16px 0;
+        }
+        .footer-links a {
+            color: #a1a1aa;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+        .footer-links a:hover {
+            color: #fff;
+        }
+        .footer-social {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin: 16px 0;
+        }
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #ccc;
+            transition: all var(--transition);
+            font-size: 1.1rem;
+        }
+        .footer-social a:hover {
+            background: var(--gradient-1);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            color: #555;
+            font-size: 0.8rem;
+            margin-top: 20px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* ============ OVERLAYS (Login, Dashboard, Product, EMI Form) ============ */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .overlay-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 36px 28px;
+            width: 90%;
+            max-width: 440px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            position: relative;
+            animation: overlay-in 0.4s ease;
+        }
+        @keyframes overlay-in {
+            from {
+                transform: scale(0.9) translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+        .overlay-close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 2;
+            transition: color var(--transition);
+        }
+        .overlay-close:hover {
+            color: #ef4444;
+        }
+        .overlay-card h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 700;
+            font-size: 1.6rem;
+        }
+        .overlay-card input,
+        .overlay-card select,
+        .overlay-card textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #fff;
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 14px;
+            outline: none;
+            transition: all var(--transition);
+        }
+        .overlay-card input:focus,
+        .overlay-card select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+        .overlay-card .btn-full {
+            width: 100%;
+            padding: 13px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition);
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 10px;
+        }
+        .btn-google {
+            background: #fff;
+            color: #111;
+        }
+        .btn-google:hover {
+            background: #e5e5e5;
+        }
+        .overlay-card .text-link {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #a1a1aa;
+        }
+        .overlay-card .text-link a {
+            color: var(--secondary);
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .overlay-card .text-link a:hover {
+            text-decoration: underline;
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+        .dashboard-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            padding: 20px 14px;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+        .dashboard-card:hover {
+            border-color: var(--primary);
+            background: rgba(79, 70, 229, 0.1);
+        }
+        .dashboard-card .dc-icon {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+        .dashboard-card .dc-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* ============ PROGRESS BAR ============ */
+        .progress-bar-container {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50px;
+            height: 6px;
+            margin: 16px 0;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 50px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: rgba(8, 8, 8, 0.97);
+                flex-direction: column;
+                justify-content: center;
+                gap: 30px;
+                z-index: 999;
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .nav-hamburger {
+                display: flex;
+            }
+            .navbar {
+                border-radius: 30px;
+                padding: 12px 20px;
+            }
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 14px;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .calc-results {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+            .timeline::before {
+                display: none;
+            }
+            .timeline {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            .stats-row {
+                gap: 24px;
+            }
+            .stat-item .stat-number {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .btn {
+                padding: 12px 22px;
+                font-size: 0.85rem;
+            }
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .product-card {
+                padding: 18px 12px;
+            }
+            .product-card .card-icon {
+                font-size: 2rem;
+            }
+            .calc-results {
+                grid-template-columns: 1fr;
+            }
+            .navbar {
+                width: 95%;
+                padding: 10px 16px;
+            }
+            .overlay-card {
+                padding: 24px 16px;
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== CUSTOM CURSOR ==================== -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-dot" id="cursor-dot"></div>
+
+    <!-- ==================== LOADING SCREEN ==================== -->
+    <div id="loading-screen">
+        <div class="loader-logo">STR</div>
+        <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    </div>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo" onclick="scrollToSection('hero')">STR</a>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#hero" onclick="scrollToSection('hero')">Home</a></li>
+            <li><a href="#products" onclick="scrollToSection('products')">Products</a></li>
+            <li><a href="#finance" onclick="scrollToSection('finance')">Finance</a></li>
+            <li><a href="#how-it-works" onclick="scrollToSection('how-it-works')">How It Works</a></li>
+            <li><a href="#about" onclick="scrollToSection('about')">About</a></li>
+            <li><a href="#contact" onclick="scrollToSection('contact')">Contact</a></li>
+        </ul>
+        <button class="nav-btn" onclick="openOverlay('login-overlay')">Login</button>
+        <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-particles" id="particles-container"></div>
+        <div class="hero-blob blob-1"></div>
+        <div class="hero-blob blob-2"></div>
+        <div class="hero-blob blob-3"></div>
+        <div class="hero-float-illustration g1">📱</div>
+        <div class="hero-float-illustration g2">💻</div>
+        <div class="hero-content">
+            <div class="hero-badge">🚀 Smart Technology Resources</div>
+            <h1>Buy Technology Today,<br>Pay Easily with EMI</h1>
+            <p>Get smartphones, laptops, PCs, WiFi devices and electronics with flexible EMI plans. Instant approval, zero hidden charges.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('products')">Explore Products</button>
+                <button class="btn btn-outline" onclick="openOverlay('emi-overlay')">Apply EMI</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PRODUCT CATEGORIES ==================== -->
+    <section class="section" id="products">
+        <div class="section-container">
+            <h2 class="section-title">Our <span>Product</span> Categories</h2>
+            <p class="section-subtitle">Choose from our wide range of tech products available on easy EMI</p>
+            <div class="product-grid" id="product-grid">
+                <!-- Generated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FINANCE FEATURES ==================== -->
+    <section class="section" id="finance" style="background:rgba(255,255,255,0.01);">
+        <div class="section-container">
+            <h2 class="section-title">Why <span>STR Finance</span>?</h2>
+            <p class="section-subtitle">Smart financing with complete transparency</p>
+            <div class="features-grid">
+                <div class="feature-card"><div class="feature-icon">⚡</div><h3>Instant Approval</h3><p>Get approved within minutes with our AI-powered system.</p></div>
+                <div class="feature-card"><div class="feature-icon">🔒</div><h3>Zero Hidden Charges</h3><p>100% transparent pricing. No surprises, ever.</p></div>
+                <div class="feature-card"><div class="feature-icon">📅</div><h3>Flexible EMI</h3><p>Choose from 3 to 24 months tenure that fits your budget.</p></div>
+                <div class="feature-card"><div class="feature-icon">📱</div><h3>Digital KYC</h3><p>Complete your verification online in under 2 minutes.</p></div>
+                <div class="feature-card"><div class="feature-icon">🚚</div><h3>Fast Delivery</h3><p>Free shipping with real-time tracking on all orders.</p></div>
+                <div class="feature-card"><div class="feature-icon">🛡️</div><h3>Secure Payment</h3><p>Bank-grade encryption for all your transactions.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== EMI CALCULATOR ==================== -->
+    <section class="section" id="calculator">
+        <div class="section-container">
+            <h2 class="section-title"><span>EMI</span> Calculator</h2>
+            <p class="section-subtitle">Plan your purchase with our smart EMI calculator</p>
+            <div class="calculator-card">
+                <div class="calc-input-group">
+                    <label>Product Price (₹)</label>
+                    <input type="number" id="calc-price" value="50000" placeholder="Enter product price">
+                </div>
+                <div class="calc-input-group">
+                    <label>Down Payment (₹)</label>
+                    <input type="number" id="calc-down" value="5000" placeholder="Enter down payment">
+                </div>
+                <div class="calc-input-group">
+                    <label>Tenure (Months)</label>
+                    <select id="calc-months">
+                        <option value="3">3 Months</option>
+                        <option value="6">6 Months</option>
+                        <option value="9">9 Months</option>
+                        <option value="12" selected>12 Months</option>
+                        <option value="18">18 Months</option>
+                        <option value="24">24 Months</option>
+                    </select>
+                </div>
+                <div class="calc-input-group">
+                    <label>Interest Rate (% per annum)</label>
+                    <input type="number" id="calc-interest" value="12" placeholder="Interest rate">
+                </div>
+                <button class="btn btn-primary" style="width:100%;" onclick="calculateEMI()">Calculate EMI</button>
+                <div class="calc-results">
+                    <div class="calc-result-item"><div class="value" id="result-emi">₹0</div><div class="label">Monthly EMI</div></div>
+                    <div class="calc-result-item"><div class="value" id="result-interest">₹0</div><div class="label">Total Interest</div></div>
+                    <div class="calc-result-item"><div class="value" id="result-total">₹0</div><div class="label">Total Payment</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== HOW IT WORKS ==================== -->
+    <section class="section" id="how-it-works">
+        <div class="section-container">
+            <h2 class="section-title">How It <span>Works</span></h2>
+            <p class="section-subtitle">Simple 5-step process to get your favorite tech</p>
+            <div class="timeline">
+                <div class="timeline-step"><div class="timeline-dot">1</div><h4>Create Account</h4><p>Sign up in seconds</p></div>
+                <div class="timeline-step"><div class="timeline-dot">2</div><h4>Upload Docs</h4><p>PAN, Aadhaar, Photo</p></div>
+                <div class="timeline-step"><div class="timeline-dot">3</div><h4>Verification</h4><p>Digital KYC done</p></div>
+                <div class="timeline-step"><div class="timeline-dot">4</div><h4>EMI Approval</h4><p>Instant decision</p></div>
+                <div class="timeline-step"><div class="timeline-dot">5</div><h4>Delivery</h4><p>Fast & free shipping</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WHY CHOOSE STR (STATS) ==================== -->
+    <section class="section" id="about" style="background:rgba(255,255,255,0.01);">
+        <div class="section-container">
+            <h2 class="section-title">Why <span>Choose</span> STR?</h2>
+            <p class="section-subtitle">Trusted by thousands across India</p>
+            <div class="stats-row">
+                <div class="stat-item"><div class="stat-number" data-target="5000">0</div><div class="stat-label">+ Customers</div></div>
+                <div class="stat-item"><div class="stat-number" data-target="100">0</div><div class="stat-label">+ Partner Stores</div></div>
+                <div class="stat-item"><div class="stat-number" data-target="98">0</div><div class="stat-label">% Approval Rate</div></div>
+                <div class="stat-item"><div class="stat-number">24×7</div><div class="stat-label">Support</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CUSTOMER REVIEWS ==================== -->
+    <section class="section">
+        <div class="section-container">
+            <h2 class="section-title">Customer <span>Reviews</span></h2>
+            <p class="section-subtitle">What our happy customers say</p>
+            <div class="reviews-slider" id="reviews-slider">
+                <div class="review-card">
+                    <div class="reviewer"><div class="reviewer-avatar">R</div><div><strong>Rahul Sharma</strong><div class="review-stars">★★★★★</div></div></div>
+                    <p>"Got my iPhone on EMI within 24 hours! The process was incredibly smooth. Highly recommended!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="reviewer"><div class="reviewer-avatar">P</div><div><strong>Priya Patel</strong><div class="review-stars">★★★★★</div></div></div>
+                    <p>"Zero hidden charges truly means zero. I calculated everything and it matched perfectly. Amazing service!"</p>
+                </div>
+                <div class="review-card">
+                    <div class="reviewer"><div class="reviewer-avatar">A</div><div><strong>Amit Kumar</strong><div class="review-stars">★★★★☆</div></div></div>
+                    <p>"The digital KYC was super fast. Got my gaming laptop delivered in 3 days. Great experience overall."</p>
+                </div>
+                <div class="review-card">
+                    <div class="reviewer"><div class="reviewer-avatar">S</div><div><strong>Sneha Reddy</strong><div class="review-stars">★★★★★</div></div></div>
+                    <p>"Best EMI plans for students like me. Finally bought the tablet I needed for my studies. Thank you STR!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section class="section" style="background:rgba(255,255,255,0.01);">
+        <div class="section-container">
+            <h2 class="section-title">Frequently <span>Asked</span> Questions</h2>
+            <p class="section-subtitle">Everything you need to know</p>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">What documents are required for EMI? <span class="faq-arrow">▼</span></div>
+                    <div class="faq-answer">You need PAN card, Aadhaar card, recent photograph, and last 3 months bank statements or salary slips.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">How long does approval take? <span class="faq-arrow">▼</span></div>
+                    <div class="faq-answer">With our AI-powered system, most applications are approved within 5-10 minutes during business hours.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">Is there any hidden charge? <span class="faq-arrow">▼</span></div>
+                    <div class="faq-answer">Absolutely not. We follow a 100% transparent pricing policy. All charges are disclosed upfront.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">Can I prepay or foreclose my EMI? <span class="faq-arrow">▼</span></div>
+                    <div class="faq-answer">Yes! You can prepay partially or fully anytime after 3 months with minimal foreclosure charges.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section class="section" id="contact">
+        <div class="section-container">
+            <h2 class="section-title">Get In <span>Touch</span></h2>
+            <p class="section-subtitle">We'd love to hear from you</p>
+            <form class="contact-form" onsubmit="handleContactSubmit(event)">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <input type="tel" placeholder="Phone Number" required>
+                <textarea rows="4" placeholder="Your Message" required></textarea>
+                <button type="submit" class="btn-submit">Send Message ✨</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="footer-logo">STR</div>
+        <p style="color:#a1a1aa;font-size:0.9rem;">Smart Technology Resources</p>
+        <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Refund Policy</a></li>
+            <li><a href="#">Shipping Info</a></li>
+        </ul>
+        <div class="footer-social">
+            <a href="#" title="Facebook">f</a>
+            <a href="#" title="Twitter">𝕏</a>
+            <a href="#" title="Instagram">📷</a>
+            <a href="#" title="LinkedIn">in</a>
+        </div>
+        <div class="footer-bottom">© 2026 STR Finance. All rights reserved. | Smart Technology on Easy EMI</div>
+    </footer>
+
+    <!-- ==================== LOGIN OVERLAY ==================== -->
+    <div class="overlay" id="login-overlay">
+        <div class="overlay-card">
+            <button class="overlay-close" onclick="closeOverlay('login-overlay')">✕</button>
+            <h2>Welcome Back</h2>
+            <div style="text-align:center;font-size:1.8rem;font-weight:900;letter-spacing:3px;margin-bottom:16px;background:var(--gradient-1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">STR</div>
+            <input type="email" placeholder="Email address" id="login-email">
+            <input type="password" placeholder="Password" id="login-password">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:0.85rem;">
+                <label style="color:#a1a1aa;cursor:pointer;"><input type="checkbox" style="accent-color:#4F46E5;"> Remember Me</label>
+                <a style="color:var(--secondary);cursor:pointer;text-decoration:none;">Forgot Password?</a>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="handleLogin()">Login</button>
+            <button class="btn btn-google btn-full">🔵 Continue with Google</button>
+            <p class="text-link">Don't have an account? <a onclick="closeOverlay('login-overlay');openOverlay('register-overlay');">Register</a></p>
+        </div>
+    </div>
+
+    <!-- ==================== REGISTER OVERLAY ==================== -->
+    <div class="overlay" id="register-overlay">
+        <div class="overlay-card">
+            <button class="overlay-close" onclick="closeOverlay('register-overlay')">✕</button>
+            <h2>Create Account</h2>
+            <input type="text" placeholder="Full Name">
+            <input type="email" placeholder="Email address">
+            <input type="password" placeholder="Password">
+            <input type="password" placeholder="Confirm Password">
+            <button class="btn btn-primary btn-full" onclick="closeOverlay('register-overlay');openOverlay('login-overlay');">Register</button>
+            <p class="text-link">Already have an account? <a onclick="closeOverlay('register-overlay');openOverlay('login-overlay');">Login</a></p>
+        </div>
+    </div>
+
+    <!-- ==================== DASHBOARD OVERLAY ==================== -->
+    <div class="overlay" id="dashboard-overlay">
+        <div class="overlay-card" style="max-width:600px;">
+            <button class="overlay-close" onclick="closeOverlay('dashboard-overlay')">✕</button>
+            <h2>Welcome Back, <span style="background:var(--gradient-1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">User</span>! 👋</h2>
+            <p style="text-align:center;color:#a1a1aa;margin-bottom:16px;">Browse product categories</p>
+            <div class="dashboard-grid">
+                <div class="dashboard-card" onclick="openProductPage('Smartphone')"><div class="dc-icon">📱</div><div class="dc-label">Smartphone</div></div>
+                <div class="dashboard-card" onclick="openProductPage('Laptop')"><div class="dc-icon">💻</div><div class="dc-label">Laptop</div></div>
+                <div class="dashboard-card" onclick="openProductPage('Desktop PC')"><div class="dc-icon">🖥️</div><div class="dc-label">Desktop PC</div></div>
+                <div class="dashboard-card" onclick="openProductPage('WiFi')"><div class="dc-icon">📶</div><div class="dc-label">WiFi</div></div>
+                <div class="dashboard-card" onclick="openProductPage('Tablet')"><div class="dc-icon">📋</div><div class="dc-label">Tablet</div></div>
+                <div class="dashboard-card" onclick="openProductPage('Accessories')"><div class="dc-icon">🎧</div><div class="dc-label">Accessories</div></div>
+                <div class="dashboard-card" onclick="openProductPage('Gaming')"><div class="dc-icon">🎮</div><div class="dc-label">Gaming</div></div>
+                <div class="dashboard-card" onclick="openProductPage('Other')"><div class="dc-icon">📦</div><div class="dc-label">Other</div></div>
+            </div>
+            <button class="btn btn-outline btn-full" style="margin-top:16px;" onclick="closeOverlay('dashboard-overlay')">Close Dashboard</button>
+        </div>
+    </div>
+
+    <!-- ==================== PRODUCT PAGE OVERLAY ==================== -->
+    <div class="overlay" id="product-overlay">
+        <div class="overlay-card" style="max-width:500px;">
+            <button class="overlay-close" onclick="closeOverlay('product-overlay')">✕</button>
+            <div style="text-align:center;font-size:5rem;margin-bottom:10px;" id="product-emoji">📱</div>
+            <h2 id="product-title" style="text-align:center;">Smartphone</h2>
+            <div style="text-align:center;margin:8px 0;">
+                <span style="font-size:1.8rem;font-weight:800;color:var(--accent);" id="product-price">₹39,999</span>
+                <span style="text-decoration:line-through;color:#666;margin-left:8px;font-size:0.9rem;" id="product-original">₹49,999</span>
+                <span style="background:var(--accent);color:#000;padding:3px 10px;border-radius:20px;font-size:0.75rem;margin-left:8px;font-weight:600;" id="product-discount">20% OFF</span>
+            </div>
+            <p style="text-align:center;color:#a1a1aa;font-size:0.9rem;">EMI starting from <strong style="color:#fff;" id="product-emi">₹3,499/month</strong></p>
+            <button class="btn btn-primary btn-full" onclick="closeOverlay('product-overlay');openOverlay('emi-overlay');">Apply Now</button>
+            <div style="display:flex;gap:10px;margin-top:8px;">
+                <button class="btn btn-outline btn-full" style="flex:1;">❤️ Wishlist</button>
+                <button class="btn btn-outline btn-full" style="flex:1;">📤 Share</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== EMI APPLICATION OVERLAY ==================== -->
+    <div class="overlay" id="emi-overlay">
+        <div class="overlay-card" style="max-width:520px;">
+            <button class="overlay-close" onclick="closeOverlay('emi-overlay')">✕</button>
+            <h2>Apply for EMI</h2>
+            <div class="progress-bar-container"><div class="progress-bar-fill" id="emi-progress" style="width:20%;"></div></div>
+            <p style="text-align:center;font-size:0.8rem;color:#a1a1aa;margin-bottom:14px;">Step <span id="emi-step-num">1</span> of 5 — <span id="emi-step-label">Personal Details</span></p>
+            <div id="emi-step-content">
+                <input type="text" placeholder="Full Name" id="emi-name">
+                <input type="tel" placeholder="Phone Number" id="emi-phone">
+                <input type="email" placeholder="Email" id="emi-email">
+                <input type="date" placeholder="Date of Birth" id="emi-dob">
+            </div>
+            <button class="btn btn-primary btn-full" id="emi-next-btn" onclick="emiNextStep()">Next Step →</button>
+            <button class="btn btn-outline btn-full" id="emi-submit-btn" style="display:none;" onclick="submitEMI()">✅ Submit Application</button>
+        </div>
+    </div>
+
+    <script>
+        // ==================== LOADING SCREEN ====================
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading-screen').classList.add('hidden');
+            }, 1800);
+        });
+
+        // ==================== CUSTOM CURSOR ====================
+        const cursor = document.getElementById('cursor');
+        const cursorDot = document.getElementById('cursor-dot');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            cursorDot.style.left = e.clientX + 'px';
+            cursorDot.style.top = e.clientY + 'px';
+        });
+        document.addEventListener('mouseover', (e) => {
+            if (e.target.closest('button, a, .product-card, .feature-card, .faq-item, .dashboard-card, input, select, textarea')) {
+                cursor.classList.add('hover');
+            }
+        });
+        document.addEventListener('mouseout', (e) => {
+            if (e.target.closest('button, a, .product-card, .feature-card, .faq-item, .dashboard-card, input, select, textarea')) {
+                cursor.classList.remove('hover');
+            }
+        });
+
+        // ==================== NAVIGATION ====================
+        const navbar = document.getElementById('navbar');
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 60) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+        // Close nav on link click (mobile)
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+
+        function scrollToSection(id) {
+            navLinks.classList.remove('open');
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ==================== PARTICLES ====================
+        const particlesContainer = document.getElementById('particles-container');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const size = Math.random() * 6 + 2;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.background =
+                ['#4F46E5', '#06B6D4', '#22C55E', '#ffffff'][Math.floor(Math.random() * 4)];
+            particle.style.animationDuration = Math.random() * 15 + 8 + 's';
+            particle.style.animationDelay = Math.random() * 10 + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // ==================== PRODUCT CARDS (JS GENERATED) ====================
+        const products = [
+            { name: 'Smartphone', icon: '📱', desc: 'Latest 5G phones' },
+            { name: 'Laptop', icon: '💻', desc: 'Powerful notebooks' },
+            { name: 'Desktop PC', icon: '🖥️', desc: 'Custom builds' },
+            { name: 'WiFi', icon: '📶', desc: 'Routers & mesh' },
+            { name: 'Tablet', icon: '📋', desc: 'iPad & Android' },
+            { name: 'Accessories', icon: '🎧', desc: 'Earbuds & more' },
+            { name: 'Gaming', icon: '🎮', desc: 'Consoles & gear' },
+            { name: 'Other Electronics', icon: '📦', desc: 'Smart devices' },
+        ];
+        const productGrid = document.getElementById('product-grid');
+        products.forEach((p, idx) => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+            <div class="card-glow"></div>
+            <div class="card-icon">${p.icon}</div>
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+          `;
+            card.addEventListener('click', () => openProductPage(p.name));
+            card.addEventListener('mousemove', tiltCard);
+            card.addEventListener('mouseleave', resetTilt);
+            productGrid.appendChild(card);
+        });
+
+        function tiltCard(e) {
+            const card = e.currentTarget;
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = (y - centerY) / centerY * -10;
+            const rotateY = (x - centerX) / centerX * 10;
+            card.style.transform =
+                `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+        }
+
+        function resetTilt(e) {
+            e.currentTarget.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        }
+
+        // ==================== EMI CALCULATOR ====================
+        function calculateEMI() {
+            const price = parseFloat(document.getElementById('calc-price').value) || 0;
+            const down = parseFloat(document.getElementById('calc-down').value) || 0;
+            const months = parseInt(document.getElementById('calc-months').value) || 12;
+            const interestRate = parseFloat(document.getElementById('calc-interest').value) || 0;
+            const principal = price - down;
+            const monthlyRate = interestRate / 12 / 100;
+            let emi = 0;
+            if (monthlyRate > 0 && principal > 0) {
+                emi = (principal * monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate,
+                    months) - 1);
+            } else if (principal > 0 && months > 0) {
+                emi = principal / months;
+            }
+            const totalPayment = emi * months;
+            const totalInterest = totalPayment - principal;
+            document.getElementById('result-emi').textContent = '₹' + Math.round(emi).toLocaleString('en-IN');
+            document.getElementById('result-interest').textContent = '₹' + Math.round(Math.max(0, totalInterest))
+            .toLocaleString('en-IN');
+            document.getElementById('result-total').textContent = '₹' + Math.round(Math.max(0, totalPayment))
+            .toLocaleString('en-IN');
+        }
+        calculateEMI(); // Initial calculation
+
+        // ==================== FAQ ACCORDION ====================
+        function toggleFAQ(el) {
+            const item = el.parentElement;
+            const wasActive = item.classList.contains('active');
+            document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('active'));
+            if (!wasActive) item.classList.add('active');
+        }
+
+        // ==================== OVERLAY MANAGEMENT ====================
+        function openOverlay(id) {
+            document.getElementById(id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOverlay(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = '';
+            // Reset EMI form
+            if (id === 'emi-overlay') resetEMIForm();
+        }
+        // Close overlay on background click
+        document.querySelectorAll('.overlay').forEach(ov => {
+            ov.addEventListener('click', function(e) {
+                if (e.target === this) closeOverlay(this.id);
+            });
+        });
+        // Close overlay on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.overlay.active').forEach(ov => closeOverlay(ov.id));
+            }
+        });
+
+        // ==================== LOGIN HANDLER ====================
+        function handleLogin() {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+            if (email && password) {
+                closeOverlay('login-overlay');
+                setTimeout(() => openOverlay('dashboard-overlay'), 300);
+            } else {
+                alert('Please enter email and password.');
+            }
+        }
+
+        // ==================== PRODUCT PAGE ====================
+        function openProductPage(category) {
+            const productData = {
+                'Smartphone': { emoji: '📱', price: '₹39,999', original: '₹49,999', discount: '20% OFF',
+                emi: '₹3,499/month' },
+                'Laptop': { emoji: '💻', price: '₹69,999', original: '₹84,999', discount: '18% OFF',
+                emi: '₹5,999/month' },
+                'Desktop PC': { emoji: '🖥️', price: '₹89,999', original: '₹1,09,999', discount: '18% OFF',
+                    emi: '₹7,499/month' },
+                'WiFi': { emoji: '📶', price: '₹4,999', original: '₹6,499', discount: '23% OFF', emi: '₹449/month' },
+                'Tablet': { emoji: '📋', price: '₹29,999', original: '₹37,999', discount: '21% OFF',
+                emi: '₹2,599/month' },
+                'Accessories': { emoji: '🎧', price: '₹2,999', original: '₹3,999', discount: '25% OFF',
+                    emi: '₹279/month' },
+                'Gaming': { emoji: '🎮', price: '₹49,999', original: '₹59,999', discount: '17% OFF',
+                emi: '₹4,299/month' },
+                'Other': { emoji: '📦', price: '₹9,999', original: '₹12,999', discount: '23% OFF', emi: '₹879/month' },
+            };
+            const data = productData[category] || productData['Smartphone'];
+            document.getElementById('product-emoji').textContent = data.emoji;
+            document.getElementById('product-title').textContent = category;
+            document.getElementById('product-price').textContent = data.price;
+            document.getElementById('product-original').textContent = data.original;
+            document.getElementById('product-discount').textContent = data.discount;
+            document.getElementById('product-emi').textContent = data.emi;
+            openOverlay('product-overlay');
+        }
+
+        // ==================== EMI MULTI-STEP FORM ====================
+        let emiStep = 1;
+        const emiSteps = [
+            { label: 'Personal Details', fields: ['Full Name', 'Phone Number', 'Email', 'Date of Birth'] },
+            { label: 'Identity Documents', fields: ['PAN Number', 'Aadhaar Number'] },
+            { label: 'Employment Info', fields: ['Occupation', 'Monthly Income', 'Employment Type'] },
+            { label: 'Address', fields: ['Full Address', 'City', 'State', 'Pincode'] },
+            { label: 'Review & Submit', fields: [] },
+        ];
+
+        function emiNextStep() {
+            if (emiStep < 5) {
+                emiStep++;
+                updateEMIStep();
+            }
+        }
+
+        function updateEMIStep() {
+            const stepData = emiSteps[emiStep - 1];
+            document.getElementById('emi-step-num').textContent = emiStep;
+            document.getElementById('emi-step-label').textContent = stepData.label;
+            document.getElementById('emi-progress').style.width = (emiStep * 20) + '%';
+            const content = document.getElementById('emi-step-content');
+            content.innerHTML = '';
+            stepData.fields.forEach(field => {
+                const input = document.createElement('input');
+                input.type = field.toLowerCase().includes('income') ? 'number' : 'text';
+                input.placeholder = field;
+                content.appendChild(input);
+            });
+            if (emiStep === 5) {
+                content.innerHTML =
+                    '<p style="text-align:center;color:#a1a1aa;padding:20px;">✅ All details collected. Please review and submit your application.</p>';
+                document.getElementById('emi-next-btn').style.display = 'none';
+                document.getElementById('emi-submit-btn').style.display = 'block';
+            } else {
+                document.getElementById('emi-next-btn').style.display = 'block';
+                document.getElementById('emi-submit-btn').style.display = 'none';
+            }
+        }
+
+        function resetEMIForm() {
+            emiStep = 1;
+            updateEMIStep();
+        }
+
+        function submitEMI() {
+            alert('🎉 EMI Application Submitted Successfully! Our team will contact you shortly.');
+            closeOverlay('emi-overlay');
+        }
+        resetEMIForm();
+
+        // ==================== CONTACT FORM ====================
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            alert('✅ Message sent successfully! We\'ll get back to you soon.');
+            e.target.reset();
+        }
+
+        // ==================== STATS COUNTER ANIMATION ====================
+        const statNumbers = document.querySelectorAll('.stat-number[data-target]');
+        const observerOptions = { threshold: 0.5 };
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.getAttribute('data-target'));
+                    animateCounter(el, target);
+                    statsObserver.unobserve(el);
+                }
+            });
+        }, observerOptions);
+        statNumbers.forEach(n => statsObserver.observe(n));
+
+        function animateCounter(el, target) {
+            let current = 0;
+            const duration = 2000;
+            const step = target / (duration / 16);
+            const timer = setInterval(() => {
+                current += step;
+                if (current >= target) { current = target;
+                    clearInterval(timer); }
+                el.textContent = Math.floor(current).toLocaleString('en-IN') + (target === 98 ? '%' : '+');
+            }, 16);
+        }
+
+        // ==================== AUTO-SCROLL REVIEWS ====================
+        const reviewsSlider = document.getElementById('reviews-slider');
+        let scrollPos = 0;
+        setInterval(() => {
+            if (reviewsSlider && document.visibilityState === 'visible') {
+                scrollPos += 340;
+                if (scrollPos >= reviewsSlider.scrollWidth - reviewsSlider.clientWidth) scrollPos = 0;
+                reviewsSlider.scrollTo({ left: scrollPos, behavior: 'smooth' });
+            }
+        }, 3500);
+
+        // ==================== SCROLL REVEAL ====================
+        const revealEls = document.querySelectorAll(
+            '.product-card, .feature-card, .timeline-step, .review-card, .calculator-card');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        revealEls.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(40px)';
+            el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+            revealObserver.observe(el);
+        });
+
+        // ==================== INITIAL SETUP ====================
+        console.log('%c🚀 STR Finance — Smart Technology on Easy EMI %cReady',
+            'color:#06B6D4;font-size:1.2rem;font-weight:bold;', 'color:#22C55E;');
+        console.log('%cAll systems loaded. Glassmorphism UI active. %c✨',
+            'color:#a1a1aa;', 'color:#fbbf24;');
+    </script>
+</body>
+</html>
